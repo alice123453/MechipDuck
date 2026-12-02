@@ -1,0 +1,14 @@
+[Unit]
+Description=XGO Duck 宿主机手柄桥 (evdev -> HTTP API)
+Documentation=file:/home/arduino/ArduinoApps/xgoduck_runtime_arduino-master/tools/xgoduck-pad.py
+After=default.target
+
+[Service]
+Type=simple
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /home/arduino/ArduinoApps/xgoduck_runtime_arduino-master/tools/xgoduck-pad.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

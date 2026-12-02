@@ -1,0 +1,459 @@
+:root {
+  color-scheme: dark;
+  font: 14px/1.45 Inter, system-ui, -apple-system, sans-serif;
+  color: #f0f4f4;
+  background: #080f14;
+  --mint: #9be6bf;
+  --line: #ffffff25;
+  --inset-left: max(16px, env(safe-area-inset-left));
+  --inset-right: max(16px, env(safe-area-inset-right));
+  --inset-bottom: max(12px, env(safe-area-inset-bottom));
+}
+* {box-sizing: border-box}
+body {margin: 0; overscroll-behavior: none}
+button, input, a {-webkit-tap-highlight-color: transparent}
+button, a {touch-action: manipulation}
+button {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0d202aef;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled {opacity: .45; cursor: not-allowed}
+button:focus-visible, a:focus-visible {outline: 2px solid var(--mint); outline-offset: 2px}
+[hidden] {display: none !important}
+#cockpit {
+  --stick-size: clamp(76px, min(18vw, 23dvh), 208px);
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 68% 37%, #1b3836, transparent 62%), #0a141b;
+}
+#feed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #040808;
+  pointer-events: none;
+  -webkit-touch-callout: none;
+}
+#feed.fill {object-fit: cover}
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#030808b8, transparent 24%, transparent 65%, #030808dc);
+}
+.welcome {
+  position: absolute;
+  inset: var(--hud-top, 112px) 0 var(--hud-bottom, 170px);
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  pointer-events: none;
+}
+.welcome p {
+  margin: 0;
+  padding: 7px 12px;
+  border: 1px solid #b6d5cd26;
+  border-radius: 18px;
+  background: #0a171dd9;
+  color: #d4e7e4;
+  font-size: 12px;
+}
+.reticle {pointer-events: none; position: absolute; left: 50%; top: 50%; width: 36px; height: 26px; transform: translate(-50%,-50%); opacity: .55}
+.reticle i {position: absolute; width: 8px; height: 7px; border: solid #fff; border-width: 0}
+.reticle i:nth-child(1) {inset: 0 auto auto 0; border-width: 1px 0 0 1px}
+.reticle i:nth-child(2) {inset: 0 0 auto auto; border-width: 1px 1px 0 0}
+.reticle i:nth-child(3) {inset: auto auto 0 0; border-width: 0 0 1px 1px}
+.reticle i:nth-child(4) {inset: auto 0 0 auto; border-width: 0 1px 1px 0}
+
+.hud {position: absolute; inset-inline: 0; z-index: 2}
+.top {
+  top: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: max(14px, env(safe-area-inset-top)) var(--inset-right) 8px var(--inset-left);
+}
+.brand {display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none}
+.brand-name {display: block; font-weight: 800; letter-spacing: .16em; line-height: 1.25}
+.brand small {display: flex; align-items: center; gap: 5px; color: #b2c4c8; font-size: 9px; white-space: nowrap}
+.brand .app-version {padding: 0 4px; font-size: 10px}
+.duck-mark {
+  position: relative;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #a8e6cb;
+  border-radius: 10px;
+  color: var(--mint);
+  font-size: 21px;
+  font-weight: 800;
+}
+.duck-mark span {position: absolute; right: 2px; top: 0; font-size: 11px}
+.status-row, .top-actions, .device-controls, .control-group, .device-controls #deviceOptions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.status-row {flex: 1; flex-wrap: wrap}
+.top-actions {margin-left: auto}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #0b171ce8;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.chip i {width: 6px; height: 6px; border-radius: 50%; background: #aab6ba}
+.chip.online i {background: var(--mint); box-shadow: 0 0 10px #8be6b680}
+#batteryVoltage.low-voltage {background: #3b1d27; border-color: #c17881; color: #ffc1c5}
+.icon-button, .language-button, .fullscreen-button {
+  min-height: 40px;
+  border-radius: 24px;
+  background: #0d1b23ed;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.icon-button {display: grid; place-items: center; width: 40px; padding: 0; font-size: 21px}
+.fullscreen-button {display: flex; align-items: center; gap: 6px}
+.fullscreen-button > span:first-child {font-size: 20px; line-height: 1}
+.fullscreen-button[aria-pressed=true], .control-group button[aria-pressed=true] {border-color: var(--mint); color: var(--mint)}
+.device-controls {flex-basis: 100%; flex-wrap: wrap; gap: 6px 10px}
+.device-controls #deviceOptions {flex-wrap: wrap; gap: 6px 12px}
+.control-group {flex-wrap: wrap}
+.device-controls button, #deviceOptions button {font-size: 12px; white-space: nowrap}
+.tof-shortcut strong {margin-inline-start: 4px; color: var(--mint); font-variant-numeric: tabular-nums}
+.control-group .camera-on {background: var(--mint); border-color: var(--mint); color: #0c2820; font-weight: 650}
+.control-state {color: #c2d4d1; font-size: 11px}
+.compact-only {display: none}
+
+.bottom {
+  bottom: 0;
+  display: grid;
+  grid-template: "sticks sticks sticks" "robot actions audio" / minmax(0,1fr) auto minmax(0,1fr);
+  align-items: end;
+  gap: 10px 14px;
+  padding: 8px var(--inset-right) var(--inset-bottom) var(--inset-left);
+  pointer-events: none;
+}
+.motion-sticks {grid-area: sticks; display: flex; justify-content: space-between; padding-inline: min(10vw, 180px)}
+.motion-stick {display: grid; justify-items: center; gap: 4px}
+.stick-pad {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--stick-size);
+  aspect-ratio: 1;
+  border: 1px solid #a2ddce8c;
+  border-radius: 50%;
+  background: radial-gradient(circle, #10262c66 25%, #0a1922ce);
+  box-shadow: inset 0 0 0 5px #d1f8e60c, 0 7px 24px #0004;
+  color: #d6ebe6;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  pointer-events: auto;
+}
+.stick-pad[aria-disabled=true] {opacity: .55; cursor: default}
+.stick-pad.is-held {border-color: var(--mint); cursor: grabbing}
+.stick-arrow {position: absolute; font-size: clamp(13px, 2vw, 19px); line-height: 1; pointer-events: none}
+.stick-arrow.up {top: 12%; left: 50%; transform: translateX(-50%)}
+.stick-arrow.down {bottom: 12%; left: 50%; transform: translateX(-50%)}
+.stick-arrow.left {left: 12%; top: 50%; transform: translateY(-50%)}
+.stick-arrow.right {right: 12%; top: 50%; transform: translateY(-50%)}
+.roller-pad .stick-arrow.left, .roller-pad .stick-arrow.right {display: none}
+.stick-knob {
+  width: 36%;
+  aspect-ratio: 1;
+  border: 1px solid #b3efdb6e;
+  border-radius: 50%;
+  background: radial-gradient(circle at 37% 28%, #6aad9a, #2f5d55 75%);
+  box-shadow: 0 4px 12px #0005;
+  pointer-events: none;
+}
+.stick-label {padding: 2px 7px; border-radius: 16px; background: #0b171ce0; color: #deeceb; font-size: 11px; white-space: nowrap}
+.motion-toolbar {grid-area: actions; min-width: 0; justify-self: center}
+.keyboard-hint {display: none; justify-content: center; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 5px; color: #d0e6df; font-size: 11px}
+@media (any-hover: hover) and (any-pointer: fine) {
+  body:not(.compact-cockpit) .keyboard-hint {display: flex}
+}
+.keyboard-hint > span {display: inline-flex; align-items: center; gap: 3px}
+.keyboard-hint kbd {padding: 2px 4px; border: 1px solid #a5d9cb50; border-radius: 4px; background: #0d202af0; color: #edfff7}
+.motion-status-row {display: flex; justify-content: center; align-items: center; gap: 6px; margin-bottom: 5px}
+#motionStatus {
+  min-width: 0;
+  margin: 0;
+  padding: 3px 7px;
+  border-radius: 8px;
+  background: #0a171ddb;
+  color: #d7eae6;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+#motionStatus[data-warning] {color: #ffd6a3}
+#openWalkingHelp {flex: none; min-height: 29px; padding: 4px 7px; color: var(--mint); font-size: 11px; white-space: nowrap; pointer-events: auto}
+.cockpit-action-rows, #additionalActions {display: grid; gap: 5px}
+.body-actions, .pose-actions, .duck-call-row {display: flex; flex-wrap: wrap; justify-content: center; gap: 5px}
+.cockpit-action-rows > button, #additionalActions button {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 9px;
+  border-color: #a5d9cb40;
+  background: #0d202af5;
+  font-size: 12px;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.cockpit-action-rows > button {pointer-events: auto}
+#additionalActions {pointer-events: auto}
+body:not(.compact-cockpit) .cockpit-action-rows {
+  grid-template-columns: auto auto minmax(0,1fr) auto;
+  grid-template-areas: "stand sit body stop" "pose pose pose pose" "sounds sounds sounds sounds";
+}
+body:not(.compact-cockpit) #additionalActions {display: contents}
+body:not(.compact-cockpit) .stand-action {grid-area: stand}
+body:not(.compact-cockpit) [data-motion=sit] {grid-area: sit}
+body:not(.compact-cockpit) .stop-action {grid-area: stop}
+body:not(.compact-cockpit) .body-actions {grid-area: body}
+body:not(.compact-cockpit) .pose-actions {grid-area: pose}
+body:not(.compact-cockpit) .duck-call-row {grid-area: sounds}
+body:not(.compact-cockpit) .body-actions button,
+body:not(.compact-cockpit) .pose-actions button,
+body:not(.compact-cockpit) .duck-call-row button {pointer-events: auto}
+.cockpit-action-rows .stand-action, .cockpit-action-rows .quack-action, #additionalActions .duck-call-row button,
+.cockpit-action-rows > button[data-active], #additionalActions button[data-active], .roller-switch[aria-checked=true] {
+  border-color: #8cdecf75;
+  background: #1a3b33;
+  color: #b5f5d4;
+}
+[data-duck-sound][aria-pressed=true] {border-color: var(--mint) !important; opacity: .85}
+.cockpit-action-rows .stop-action {color: #ffd4c0; border-color: #d0a18d70}
+.duck-call-status {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0}
+.flight-state {grid-area: robot; display: flex; flex-direction: column; gap: 2px; justify-self: start}
+.eyebrow {color: #b5c7ca; font-size: 9px; letter-spacing: .14em; font-weight: 650}
+.flight-state strong {font-size: 17px; font-weight: 600}
+#telemetry {font: 10px/1.4 ui-monospace, monospace; color: #bcc9ce}
+.flight-actions {display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 6px}
+.flight-actions > * {pointer-events: auto; white-space: nowrap}
+.stop {background: #3b1d27ef; border-color: #c178817d; color: #ffaeb4; font-size: 12px}
+.roller-switch {font-size: 12px}
+.desktop-link {display: inline-flex; align-items: center; min-height: 36px; color: var(--mint); font-size: 12px}
+.audio-dock {grid-area: audio; min-width: 0; justify-self: end; pointer-events: auto}
+.intercom-actions {display: flex; flex-wrap: wrap; justify-content: end; gap: 6px}
+.talk-button {display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 6px 8px; white-space: nowrap}
+.talk-button b, #speakerVolumeValue {font-size: 11px}
+.talk-button .button-icon {color: var(--mint); font-size: 17px}
+.speaker-test {background: #17352e; border-color: #9be6bf55}
+.talk-button.active {border-color: var(--mint); background: var(--mint); color: #0b2a20}
+.talk-button.active .button-icon {color: #255740}
+#speakerVolumeValue {color: var(--mint); font-variant-numeric: tabular-nums}
+.voice-line {color: #bccfcd; font-size: 11px; text-align: right}
+.voice-line span:not(:empty) {display: block; margin-top: 4px}
+.toast {
+  position: absolute;
+  z-index: 8;
+  top: calc(var(--hud-top, 80px) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 85%;
+  padding: 9px 13px;
+  border: 1px solid #b8d5c444;
+  border-radius: 10px;
+  background: #172a2ef5;
+  box-shadow: 0 8px 35px #0005;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+#restoreHud {
+  position: absolute;
+  z-index: 3;
+  top: max(10px, env(safe-area-inset-top));
+  right: var(--inset-right);
+  background: #14202ce8;
+  border-radius: 24px;
+  font-size: 12px;
+}
+body[data-hud=sticks] :is(.reticle, .tof-layer, .audio-dock, .keyboard-hint, #openWalkingHelp, #controlPageLink),
+body:not(.compact-cockpit)[data-hud=sticks] :is(.top, .flight-state > .eyebrow, #robotMode, #telemetry, #rollerMode, #additionalActions, .cockpit-action-rows > :not(.stop-action)),
+body[data-hud=video] :is(.top, .reticle, .tof-layer, .bottom, .welcome, .shade, .toast) {display: none}
+body:not(.compact-cockpit)[data-hud=sticks] .bottom {
+  grid-template: "sticks sticks" "robot actions" / auto minmax(0,1fr);
+  gap: 7px;
+}
+body:not(.compact-cockpit)[data-hud=sticks] .motion-toolbar {justify-self: end}
+body:not(.compact-cockpit)[data-hud=sticks] .cockpit-action-rows {display: flex; justify-content: end}
+body[data-hud=sticks] .motion-sticks {padding-inline: 0}
+body[data-hud=sticks] .flight-actions {margin: 0}
+body[data-hud=video] #cockpit {background: #040808}
+body[data-hud=video] #restoreHud {opacity: .85}
+
+dialog {
+  width: min(860px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 18px);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #34444e;
+  border-radius: 16px;
+  background: #0e1821;
+  color: #eef4f5;
+  box-shadow: 0 24px 70px #0009;
+}
+dialog::backdrop {background: #0009; backdrop-filter: blur(5px)}
+.dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px 8px;
+}
+.dialog-head h2 {margin: 0; font-size: 20px; font-weight: 600}
+.dialog-head form {margin: 0}
+.cockpit-dialog, #walkingHelpDialog {width: min(540px, calc(100vw - 24px))}
+.cockpit-dialog .dialog-head {position: sticky; top: 0; z-index: 1; background: #0e1821}
+.dialog-body {padding: 0 18px 16px}
+.display-choices {display: grid; gap: 6px}
+.display-choices button {display: grid; gap: 2px; text-align: left; padding: 8px 12px}
+.display-choices button[aria-pressed=true] {border-color: var(--mint); background: #19362e; color: #cff5e0}
+.display-choices small {font-size: 11px; color: #adc3c1}
+#compactDeviceTools {display: grid; gap: 12px}
+#compactDeviceTools #deviceOptions {display: grid; gap: 8px}
+#compactDeviceTools .intercom {padding-top: 10px; border-top: 1px solid var(--line)}
+#compactDeviceTools .intercom-actions {justify-content: start}
+#compactDeviceTools .voice-line {text-align: left}
+#compactActions #additionalActions {gap: 8px}
+#compactActions h3 {margin: 4px 0 0; font-size: 13px}
+#compactActions .duck-call-status {position: static; width: auto; height: auto; clip-path: none; font-size: 11px; color: #b6cbc7}
+#compactActions button {min-height: 44px}
+.walking-help-body {padding: 0 18px 16px; color: #d0e6df}
+.walking-help-body p {margin: 0}
+.walking-help-body ol {margin: 10px 0 0; padding-inline-start: 20px}
+.walking-help-body li + li {margin-top: 10px}
+.walking-help-body a {color: var(--mint)}
+#config {height: min(740px, calc(100dvh - 18px)); overflow: hidden}
+#config[open] {display: flex; flex-direction: column}
+.settings-tabs {display: flex; gap: 6px; padding: 0 18px 8px; border-bottom: 1px solid var(--line); overflow-x: auto; flex: none}
+.settings-tabs button {border: 0; background: transparent; color: #afc0ca; white-space: nowrap; font-size: 12px}
+.settings-tabs button[aria-current] {background: #254039; color: #b8f3d3}
+.quick-panel, #framePanel {flex: 1; min-height: 0}
+.quick-panel {overflow: auto; padding: 0 18px 16px}
+.quick-panel section {padding: 12px 0; border-bottom: 1px solid var(--line)}
+.quick-panel h3 {margin: 0 0 8px; font-size: 15px}
+.quick-panel p {margin: 8px 0; color: #b6c5cc; font-size: 12px}
+.setting-row {display: flex; justify-content: space-between; font-size: 13px}
+.quick-panel input[type=range] {display: block; width: 100%; margin: 12px 0; accent-color: var(--mint)}
+.muted {color: #9cb0ba}
+#volumeStatus:empty {display: none}
+.speaker-actions {display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px}
+.speaker-actions button, .file-button {font-size: 12px}
+.file-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0d202aef;
+  cursor: pointer;
+}
+.file-button input {position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer}
+.file-button:has(input:disabled) {opacity: .45}
+.file-button:focus-within {outline: 2px solid var(--mint); outline-offset: 2px}
+#framePanel {display: flex; flex-direction: column}
+.frame-hint {margin: 0; padding: 6px 18px; background: #13232c; font-size: 11px}
+iframe {width: 100%; min-height: 0; flex: 1; border: 0; background: #0b121a}
+
+@media (max-width: 1150px) {
+  .bottom {grid-template: "sticks sticks" "actions actions" "robot audio" / minmax(0,1fr) auto}
+}
+.compact-cockpit .compact-only {display: block}
+.compact-cockpit .top {gap: 6px 8px; padding-top: max(8px, env(safe-area-inset-top))}
+.compact-cockpit .status-row {column-gap: 5px}
+.compact-cockpit .status-row .optional {display: none}
+.compact-cockpit .brand-caption {display: none}
+.compact-cockpit .device-controls button, .compact-cockpit .top-actions button {min-height: 36px}
+.compact-cockpit .bottom {
+  grid-template: "sticks sticks" "actions actions" "robot robot" / 1fr 1fr;
+  gap: 5px;
+}
+.compact-cockpit .motion-toolbar {width: min(100%, 510px)}
+.compact-cockpit .cockpit-action-rows {grid-template-columns: repeat(5,minmax(0,1fr))}
+.compact-cockpit .cockpit-action-rows > button {min-height: 44px; padding-inline: 4px}
+.compact-cockpit .motion-sticks {padding-inline: 0}
+.compact-cockpit .flight-state {justify-self: stretch}
+.compact-cockpit .flight-actions {margin-top: 0}
+.compact-cockpit :is(.flight-state > .eyebrow, #robotMode, #telemetry, .audio-dock) {display: none}
+.compact-cockpit .flight-actions .desktop-link {margin-left: auto}
+
+@media (orientation: portrait) and (max-width: 600px) {
+  .compact-cockpit #cockpit {--stick-size: clamp(80px, 28vw, 128px)}
+  .compact-cockpit .top-actions {order: 1}
+  .compact-cockpit .status-row {order: 2; flex: 0 0 100%}
+  .compact-cockpit .device-controls {order: 3; gap: 5px}
+  .compact-cockpit .device-controls button {padding-inline: 7px}
+  .compact-cockpit .camera-controls {gap: 5px}
+  .compact-cockpit #batteryLabel {display: none}
+  .compact-cockpit .flight-actions > button {min-height: 42px}
+}
+@media (orientation: landscape) {
+  .compact-cockpit #cockpit {--stick-size: clamp(76px, min(20vw, 32dvh), 156px)}
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .compact-cockpit .bottom {
+    grid-template: "sticks" "actions" "robot" / minmax(0,1fr);
+    padding-top: 4px;
+  }
+  .compact-cockpit .motion-sticks {grid-area: sticks; grid-row-end: 3; align-self: end}
+  .compact-cockpit .motion-toolbar {
+    width: min(480px, calc(100% - 2 * var(--stick-size) - 20px));
+  }
+  .compact-cockpit .flight-state {justify-self: center}
+  .compact-cockpit .flight-actions .desktop-link {margin-left: 0}
+  .compact-cockpit .flight-actions button {min-height: 36px; padding-block: 4px}
+  .compact-cockpit .motion-status-row {margin-bottom: 3px}
+  .compact-cockpit .cockpit-action-rows > button {min-height: 39px}
+}
+@media (orientation: landscape) and (max-height: 350px) {
+  .compact-cockpit .top {padding-bottom: 4px}
+  .compact-cockpit .brand-name {display: none}
+  .compact-cockpit .device-controls button, .compact-cockpit .top-actions button {min-height: 32px; padding-block: 4px}
+}
+@media (max-width: 360px) {
+  .compact-cockpit .status-row .chip {padding-inline: 6px; font-size: 10px}
+  .compact-cockpit .device-controls button {font-size: 11px}
+  .compact-cockpit .tof-shortcut strong {margin-inline-start: 2px}
+}
+.compact-cockpit [data-hud-choice=sticks] small:not(.compact-only) {display: none}
+.compact-cockpit[data-hud=sticks] .top :is(.brand, #padLink, #openBinding, #batteryVoltage, #settings, #language, #openDepth, #openDeviceTools, #fullLabel) {display: none}
+.compact-cockpit[data-hud=sticks] .status-row {order: 0; flex: 1 0 auto}
+.compact-cockpit[data-hud=sticks] .top-actions {order: 1; margin: 0}
+.compact-cockpit[data-hud=sticks] .device-controls {order: 2; flex-basis: auto; gap: 5px}
+.compact-cockpit[data-hud=sticks] #full {width: 36px; justify-content: center; padding-inline: 0}
+.compact-cockpit[data-hud=sticks] .camera-controls[data-state=unavailable],
+.compact-cockpit[data-hud=sticks] .camera-controls[data-state=running] #startCamera,
+.compact-cockpit[data-hud=sticks] .camera-controls[data-state=ready] #stopCamera {display: none}
+.compact-cockpit[data-hud=sticks] .flight-actions {justify-content: center}

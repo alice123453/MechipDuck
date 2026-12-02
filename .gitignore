@@ -1,0 +1,15 @@
+# ignore app cache folder
+.cache/
+.build/
+__pycache__/
+*.pyc
+*.log
+*.bak
+.venv/
+data/*
+dist/
+tools/offline/
+uv.toml
+.uv.toml.before-xgoduck
+.idea/
+.DS_Store
