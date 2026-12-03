@@ -2,7 +2,7 @@
 
 English · [简体中文](README_CN.md) · [MetaDuck Wiki](https://wiki.xgorobot.com/kb/the-xgo-series-robot/models/duck) · [FAQ](https://wiki.xgorobot.com/kb/the-xgo-series-robot/duck-troubleshooting?model=duck) · [Changelog](docs/CHANGELOG.md)
 
-Voice chat, motion control, USB audio/video and ToF ranging for MetaDuck on Arduino UNO Q. Use a browser for everyday operation; Duck does not need a display.
+**Meta Chip** · Voice chat, motion control, USB audio/video and ToF ranging for MetaDuck on Arduino UNO Q. Use a browser for everyday operation; Duck does not need a display.
 
 Prepare an Arduino UNO Q running official Debian 13, a carrier board, a USB data cable, a battery and servos. Voice chat needs a USB microphone and speaker. A USB camera and a VL53L5CX ToF sensor on the onboard Qwiic port are optional.
 

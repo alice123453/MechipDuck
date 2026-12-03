@@ -2,7 +2,7 @@
 
 [English](README.md) · 简体中文 · [MetaDuck 官方 Wiki](https://wiki.xgorobot.com/kb/the-xgo-series-robot/models/duck) · [常见问题](https://wiki.xgorobot.com/xgo/kb/xgo-duck/duck-troubleshooting) · [更新记录](docs/CHANGELOG.md)
 
-在 Arduino UNO Q 上运行小鸭的语音聊天、运动控制、USB 音视频和 ToF 测距。日常操作使用浏览器，不需要给小鸭连接屏幕。
+**迈特芯（Meta Chip）** · 在 Arduino UNO Q 上运行小鸭的语音聊天、运动控制、USB 音视频和 ToF 测距。日常操作使用浏览器，不需要给小鸭连接屏幕。
 
 先准备 Arduino UNO Q（官方 Debian 13）、扩展板、USB 数据线、电池和舵机。聊天需要 USB 麦克风和扬声器，摄像头和板载 Qwiic 接口上的 VL53L5CX ToF 可按需安装。
 
